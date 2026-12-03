@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff4060">
+<title>来个榔子压压惊！！！</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#202634;--sub:#596273;--muted:#8b93a3;--line:#e7eaf0;--accent:#ff4060;--accent-soft:#fff0f3;--gold:#f0932b;--green:#22a06b;--radius:14px;--shadow:0 2px 14px rgba(31,42,68,.06)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+img{display:block;max-width:100%}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(110deg,#ff4060,#ff6b81);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;box-shadow:0 4px 18px rgba(255,64,96,.2)}
+.topbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none;overflow:hidden}
+.brand .logo img{width:100%;height:100%;object-fit:cover;background:#fff}
+.brand h1{font-size:17px;margin:0;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{margin:2px 0 0;font-size:11px;opacity:.85}
+.topbar .stat{margin-left:auto;text-align:right;font-size:11px;opacity:.92;line-height:1.4}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-bottom:12px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 4px 2px}
+.field select,.field input{width:100%;height:38px;border:1px solid var(--line);background:#fafbfc;border-radius:9px;padding:0 10px;color:var(--ink);outline:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,#9aa2b1 50%),linear-gradient(135deg,#9aa2b1 50%,transparent 50%);background-position:calc(100% - 15px) 16px,calc(100% - 10px) 16px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.field input:focus,.field select:focus{border-color:var(--accent);background:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:#fafbfc;color:var(--sub);border-radius:999px;padding:7px 14px;font-size:12px;white-space:nowrap;transition:.15s}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 2px 0;font-size:12px;color:var(--muted)}
+.summary b{color:var(--accent)}
+.linkbtn{border:0;background:none;color:var(--muted);font-size:12px;padding:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.card{display:flex;gap:11px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px;min-height:154px;cursor:pointer;transition:transform .15s,box-shadow .15s;border:1px solid transparent}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(31,42,68,.11);border-color:#ffd8df}
+.thumb{width:112px;height:132px;border-radius:9px;object-fit:cover;background:#eef0f4;flex:none;cursor:zoom-in}
+.thumb-ph{display:none;width:112px;height:132px;border-radius:9px;background:linear-gradient(135deg,#ffe4e9,#f6f7fb);place-items:center;color:#e08fa0;font-size:26px;flex:none}
+.body{min-width:0;flex:1;display:flex;flex-direction:column}
+.title-row{display:flex;align-items:flex-start;gap:5px}
+.title{font-size:15px;font-weight:700;margin:0;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.badge{flex:none;font-size:10px;border-radius:4px;padding:1px 4px;line-height:1.5;font-weight:600}
+.badge.n{background:var(--accent);color:#fff}
+.badge.p{background:#fff2e0;color:var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:5px 10px;color:var(--muted);font-size:11px;margin-top:6px}
+.intro{color:var(--sub);font-size:12px;margin:7px 0 0;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card-bottom{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip{background:#f5f6f9;border-radius:5px;color:var(--sub);font-size:11px;padding:2px 6px;white-space:nowrap}
+.price{color:var(--accent);font-size:15px;font-weight:800;margin-left:auto;white-space:nowrap}
+.price small{font-size:10px;font-weight:500;color:var(--muted)}
+.more{display:block;width:100%;margin:14px auto 0;background:var(--card);border:1px solid var(--line);color:var(--sub);border-radius:10px;padding:11px;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:50px 10px;font-size:13px}
+.loading{text-align:center;color:var(--muted);padding:26px;font-size:13px}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--sub);font-size:13px;margin-bottom:10px}
+.detail-head{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:10px}
+.detail-head h2{margin:0 0 8px;font-size:19px;line-height:1.4}
+.bigprice{color:var(--accent);font-size:24px;font-weight:800;margin-top:8px}
+.bigprice small{font-size:12px;color:var(--muted);font-weight:500}
+.dcard{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:10px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal img{height:210px;max-width:260px;object-fit:cover;border-radius:10px;scroll-snap-align:start;background:#f0f1f5;cursor:zoom-in}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0}
+.fact{background:#f8f9fb;border-radius:9px;padding:8px 10px}
+.fact span{display:block;font-size:10px;color:var(--muted)}
+.fact b{font-size:13px;word-break:break-all}
+.fact.hot b{color:var(--accent);font-size:17px}
+.sec{margin-top:16px}
+.sec h3{font-size:13px;margin:0 0 8px;color:var(--sub);padding-left:8px;border-left:3px solid var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:4px 8px;font-size:12px}
+.txt{font-size:13px;color:var(--sub);white-space:pre-wrap;word-break:break-word;line-height:1.75}
+.contact{background:#f8f9fb;border-radius:10px;padding:4px 10px}
+.crow{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.crow:last-child{border:0}
+.crow .k{width:46px;flex:none;color:var(--muted);font-size:12px;padding-top:1px}
+.crow .v{flex:1;word-break:break-all;font-size:13px}
+.copy{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 8px;font-size:11px;color:var(--sub);flex:none}
+.src{display:inline-block;margin-top:12px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 24px;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:rgba(25,30,42,.92);color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;z-index:400;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(8,10,14,.95);display:flex;align-items:center;justify-content:center;touch-action:none}
+.lightbox[hidden]{display:none}
+.lb-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.lb-img{max-width:100%;max-height:100%;transform-origin:center center;user-select:none;-webkit-user-drag:none;cursor:zoom-in;will-change:transform}
+.lb-img.zoomed{cursor:grab}
+.lb-bar{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(22,26,36,.82);border-radius:999px;padding:5px 8px;color:#fff;font-size:12px;white-space:nowrap}
+.lb-btn{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:32px;height:32px;font-size:17px;display:grid;place-items:center;line-height:1}
+.lb-btn:hover{background:rgba(255,255,255,.24)}
+.lb-count{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(22,26,36,.72);color:#fff;width:40px;height:52px;border-radius:10px;font-size:22px}
+.lb-prev{left:10px}.lb-next{right:10px}
+.lb-tip{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:rgba(255,255,255,.62);font-size:11px;white-space:nowrap}
+@media(max-width:720px){
+ .topbar{padding-left:12px;padding-right:12px}
+ .brand h1{font-size:14px}.brand p{display:none}.brand .logo{width:30px;height:30px}.topbar .stat{font-size:10px}
+ .wrap{padding:10px 10px 30px}
+ .panel{padding:10px;border-radius:12px}
+ .grid{grid-template-columns:1fr;gap:9px}
+ .card{min-height:0}
+ .thumb,.thumb-ph{width:96px;height:118px}
+ .card-bottom .price{margin-left:0;width:100%;text-align:right}
+ .title{font-size:14px}.meta{gap:4px 8px}
+ .gal img{height:160px;max-width:72vw}
+ .facts{grid-template-columns:repeat(2,1fr)}
+ .detail-head h2{font-size:17px}
+ .lb-nav{width:34px;height:44px;font-size:18px}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><span class="logo"><img src="https://lclf.lol/logo.png" alt=""></span><div><h1>来个榔子压压惊！！！</h1><p>选择省份城市后出现数据</p></div></div>
+</div></header>
+
+<main class="wrap">
+  <section id="listView">
+    <div class="panel">
+      <div class="filters">
+        <div class="field"><label for="province">省份</label><select id="province"></select></div>
+        <div class="field"><label for="city">城市</label><select id="city"></select></div>
+      </div>
+      <div class="tabs" id="tabs"></div>
+      <div class="summary"><span id="count"></span><button class="linkbtn" id="reset">重置筛选</button></div>
+    </div>
+    <div class="grid" id="list"></div>
+    <button class="more" id="more" hidden>加载更多</button>
+    <div class="empty" id="empty" hidden>没有匹配的数据，试试切换省份或清空关键词。</div>
+  </section>
+
+  <section id="detailView" hidden>
+    <a class="back" href="#" id="back">← 返回列表</a>
+    <div id="detailBox"><div class="loading">正在读取最新详情…</div></div>
+  </section>
+</main>
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-stage" id="lbStage"><img class="lb-img" id="lbImg" alt=""></div>
+  <div class="lb-bar">
+    <button class="lb-btn" id="lbZoomOut" aria-label="缩小">−</button>
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-btn" id="lbZoomIn" aria-label="放大">+</button>
+    <button class="lb-btn" id="lbReset" aria-label="还原">↺</button>
+    <button class="lb-btn" id="lbClose" aria-label="关闭">×</button>
+  </div>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">›</button>
+  <div class="lb-tip">滚轮 / 双指缩放 · 双击切换 · 放大后拖动</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const BASE='https://lclf.lol';
+const AREAS=[{"id":110000,"name":"北京市","pid":0,"city":[{"id":110101,"name":"东城区","pid":110000},{"id":110102,"name":"西城区","pid":110000},{"id":110105,"name":"朝阳区","pid":110000},{"id":110106,"name":"丰台区","pid":110000},{"id":110107,"name":"石景山区","pid":110000},{"id":110108,"name":"海淀区","pid":110000},{"id":110109,"name":"门头沟区","pid":110000},{"id":110111,"name":"房山区","pid":110000},{"id":110112,"name":"通州区","pid":110000},{"id":110113,"name":"顺义区","pid":110000},{"id":110114,"name":"昌平区","pid":110000},{"id":110115,"name":"大兴区","pid":110000},{"id":110116,"name":"怀柔区","pid":110000},{"id":110117,"name":"平谷区","pid":110000},{"id":110118,"name":"密云区","pid":110000},{"id":110119,"name":"延庆区","pid":110000}]},{"id":120000,"name":"天津市","pid":0,"city":[{"id":120101,"name":"和平区","pid":120000},{"id":120102,"name":"河东区","pid":120000},{"id":120103,"name":"河西区","pid":120000},{"id":120104,"name":"南开区","pid":120000},{"id":120105,"name":"河北区","pid":120000},{"id":120106,"name":"红桥区","pid":120000},{"id":120110,"name":"东丽区","pid":120000},{"id":120111,"name":"西青区","pid":120000},{"id":120112,"name":"津南区","pid":120000},{"id":120113,"name":"北辰区","pid":120000},{"id":120114,"name":"武清区","pid":120000},{"id":120115,"name":"宝坻区","pid":120000},{"id":120116,"name":"滨海新区","pid":120000},{"id":120117,"name":"宁河区","pid":120000},{"id":120118,"name":"静海区","pid":120000},{"id":120119,"name":"蓟州区","pid":120000}]},{"id":130000,"name":"河北省","pid":0,"city":[{"id":130100,"name":"石家庄市","pid":130000},{"id":130200,"name":"唐山市","pid":130000},{"id":130300,"name":"秦皇岛市","pid":130000},{"id":130400,"name":"邯郸市","pid":130000},{"id":130500,"name":"邢台市","pid":130000},{"id":130600,"name":"保定市","pid":130000},{"id":130700,"name":"张家口市","pid":130000},{"id":130800,"name":"承德市","pid":130000},{"id":130900,"name":"沧州市","pid":130000},{"id":131000,"name":"廊坊市","pid":130000},{"id":131100,"name":"衡水市","pid":130000}]},{"id":140000,"name":"山西省","pid":0,"city":[{"id":140100,"name":"太原市","pid":140000},{"id":140200,"name":"大同市","pid":140000},{"id":140300,"name":"阳泉市","pid":140000},{"id":140400,"name":"长治市","pid":140000},{"id":140500,"name":"晋城市","pid":140000},{"id":140600,"name":"朔州市","pid":140000},{"id":140700,"name":"晋中市","pid":140000},{"id":140800,"name":"运城市","pid":140000},{"id":140900,"name":"忻州市","pid":140000},{"id":141000,"name":"临汾市","pid":140000},{"id":141100,"name":"吕梁市","pid":140000}]},{"id":150000,"name":"内蒙古自治区","pid":0,"city":[{"id":150100,"name":"呼和浩特市","pid":150000},{"id":150200,"name":"包头市","pid":150000},{"id":150300,"name":"乌海市","pid":150000},{"id":150400,"name":"赤峰市","pid":150000},{"id":150500,"name":"通辽市","pid":150000},{"id":150600,"name":"鄂尔多斯市","pid":150000},{"id":150700,"name":"呼伦贝尔市","pid":150000},{"id":150800,"name":"巴彦淖尔市","pid":150000},{"id":150900,"name":"乌兰察布市","pid":150000},{"id":152200,"name":"兴安盟","pid":150000},{"id":152500,"name":"锡林郭勒盟","pid":150000},{"id":152900,"name":"阿拉善盟","pid":150000}]},{"id":210000,"name":"辽宁省","pid":0,"city":[{"id":210100,"name":"沈阳市","pid":210000},{"id":210200,"name":"大连市","pid":210000},{"id":210300,"name":"鞍山市","pid":210000},{"id":210400,"name":"抚顺市","pid":210000},{"id":210500,"name":"本溪市","pid":210000},{"id":210600,"name":"丹东市","pid":210000},{"id":210700,"name":"锦州市","pid":210000},{"id":210800,"name":"营口市","pid":210000},{"id":210900,"name":"阜新市","pid":210000},{"id":211000,"name":"辽阳市","pid":210000},{"id":211100,"name":"盘锦市","pid":210000},{"id":211200,"name":"铁岭市","pid":210000},{"id":211300,"name":"朝阳市","pid":210000},{"id":211400,"name":"葫芦岛市","pid":210000}]},{"id":220000,"name":"吉林省","pid":0,"city":[{"id":220100,"name":"长春市","pid":220000},{"id":220200,"name":"吉林市","pid":220000},{"id":220300,"name":"四平市","pid":220000},{"id":220400,"name":"辽源市","pid":220000},{"id":220500,"name":"通化市","pid":220000},{"id":220600,"name":"白山市","pid":220000},{"id":220700,"name":"松原市","pid":220000},{"id":220800,"name":"白城市","pid":220000},{"id":222400,"name":"延边朝鲜族自治州","pid":220000}]},{"id":230000,"name":"黑龙江省","pid":0,"city":[{"id":230100,"name":"哈尔滨市","pid":230000},{"id":230200,"name":"齐齐哈尔市","pid":230000},{"id":230300,"name":"鸡西市","pid":230000},{"id":230400,"name":"鹤岗市","pid":230000},{"id":230500,"name":"双鸭山市","pid":230000},{"id":230600,"name":"大庆市","pid":230000},{"id":230700,"name":"伊春市","pid":230000},{"id":230800,"name":"佳木斯市","pid":230000},{"id":230900,"name":"七台河市","pid":230000},{"id":231000,"name":"牡丹江市","pid":230000},{"id":231100,"name":"黑河市","pid":230000},{"id":231200,"name":"绥化市","pid":230000},{"id":232700,"name":"大兴安岭地区","pid":230000}]},{"id":310000,"name":"上海市","pid":0,"city":[{"id":310101,"name":"黄浦区","pid":310000},{"id":310104,"name":"徐汇区","pid":310000},{"id":310105,"name":"长宁区","pid":310000},{"id":310106,"name":"静安区","pid":310000},{"id":310107,"name":"普陀区","pid":310000},{"id":310109,"name":"虹口区","pid":310000},{"id":310110,"name":"杨浦区","pid":310000},{"id":310112,"name":"闵行区","pid":310000},{"id":310113,"name":"宝山区","pid":310000},{"id":310114,"name":"嘉定区","pid":310000},{"id":310115,"name":"浦东新区","pid":310000},{"id":310116,"name":"金山区","pid":310000},{"id":310117,"name":"松江区","pid":310000},{"id":310118,"name":"青浦区","pid":310000},{"id":310120,"name":"奉贤区","pid":310000},{"id":310151,"name":"崇明区","pid":310000}]},{"id":320000,"name":"江苏省","pid":0,"city":[{"id":320100,"name":"南京市","pid":320000},{"id":320200,"name":"无锡市","pid":320000},{"id":320300,"name":"徐州市","pid":320000},{"id":320400,"name":"常州市","pid":320000},{"id":320500,"name":"苏州市","pid":320000},{"id":320600,"name":"南通市","pid":320000},{"id":320700,"name":"连云港市","pid":320000},{"id":320800,"name":"淮安市","pid":320000},{"id":320900,"name":"盐城市","pid":320000},{"id":321000,"name":"扬州市","pid":320000},{"id":321100,"name":"镇江市","pid":320000},{"id":321200,"name":"泰州市","pid":320000},{"id":321300,"name":"宿迁市","pid":320000}]},{"id":330000,"name":"浙江省","pid":0,"city":[{"id":330100,"name":"杭州市","pid":330000},{"id":330200,"name":"宁波市","pid":330000},{"id":330300,"name":"温州市","pid":330000},{"id":330400,"name":"嘉兴市","pid":330000},{"id":330500,"name":"湖州市","pid":330000},{"id":330600,"name":"绍兴市","pid":330000},{"id":330700,"name":"金华市","pid":330000},{"id":330800,"name":"衢州市","pid":330000},{"id":330900,"name":"舟山市","pid":330000},{"id":331000,"name":"台州市","pid":330000},{"id":331100,"name":"丽水市","pid":330000}]},{"id":340000,"name":"安徽省","pid":0,"city":[{"id":340100,"name":"合肥市","pid":340000},{"id":340200,"name":"芜湖市","pid":340000},{"id":340300,"name":"蚌埠市","pid":340000},{"id":340400,"name":"淮南市","pid":340000},{"id":340500,"name":"马鞍山市","pid":340000},{"id":340600,"name":"淮北市","pid":340000},{"id":340700,"name":"铜陵市","pid":340000},{"id":340800,"name":"安庆市","pid":340000},{"id":341000,"name":"黄山市","pid":340000},{"id":341100,"name":"滁州市","pid":340000},{"id":341200,"name":"阜阳市","pid":340000},{"id":341300,"name":"宿州市","pid":340000},{"id":341500,"name":"六安市","pid":340000},{"id":341600,"name":"亳州市","pid":340000},{"id":341700,"name":"池州市","pid":340000},{"id":341800,"name":"宣城市","pid":340000}]},{"id":350000,"name":"福建省","pid":0,"city":[{"id":350100,"name":"福州市","pid":350000},{"id":350200,"name":"厦门市","pid":350000},{"id":350300,"name":"莆田市","pid":350000},{"id":350400,"name":"三明市","pid":350000},{"id":350500,"name":"泉州市","pid":350000},{"id":350600,"name":"漳州市","pid":350000},{"id":350700,"name":"南平市","pid":350000},{"id":350800,"name":"龙岩市","pid":350000},{"id":350900,"name":"宁德市","pid":350000}]},{"id":360000,"name":"江西省","pid":0,"city":[{"id":360100,"name":"南昌市","pid":360000},{"id":360200,"name":"景德镇市","pid":360000},{"id":360300,"name":"萍乡市","pid":360000},{"id":360400,"name":"九江市","pid":360000},{"id":360500,"name":"新余市","pid":360000},{"id":360600,"name":"鹰潭市","pid":360000},{"id":360700,"name":"赣州市","pid":360000},{"id":360800,"name":"吉安市","pid":360000},{"id":360900,"name":"宜春市","pid":360000},{"id":361000,"name":"抚州市","pid":360000},{"id":361100,"name":"上饶市","pid":360000}]},{"id":370000,"name":"山东省","pid":0,"city":[{"id":370100,"name":"济南市","pid":370000},{"id":370200,"name":"青岛市","pid":370000},{"id":370300,"name":"淄博市","pid":370000},{"id":370400,"name":"枣庄市","pid":370000},{"id":370500,"name":"东营市","pid":370000},{"id":370600,"name":"烟台市","pid":370000},{"id":370700,"name":"潍坊市","pid":370000},{"id":370800,"name":"济宁市","pid":370000},{"id":370900,"name":"泰安市","pid":370000},{"id":371000,"name":"威海市","pid":370000},{"id":371100,"name":"日照市","pid":370000},{"id":371200,"name":"莱芜市","pid":370000},{"id":371300,"name":"临沂市","pid":370000},{"id":371400,"name":"德州市","pid":370000},{"id":371500,"name":"聊城市","pid":370000},{"id":371600,"name":"滨州市","pid":370000},{"id":371700,"name":"菏泽市","pid":370000}]},{"id":410000,"name":"河南省","pid":0,"city":[{"id":410100,"name":"郑州市","pid":410000},{"id":410200,"name":"开封市","pid":410000},{"id":410300,"name":"洛阳市","pid":410000},{"id":410400,"name":"平顶山市","pid":410000},{"id":410500,"name":"安阳市","pid":410000},{"id":410600,"name":"鹤壁市","pid":410000},{"id":410700,"name":"新乡市","pid":410000},{"id":410800,"name":"焦作市","pid":410000},{"id":410900,"name":"濮阳市","pid":410000},{"id":411000,"name":"许昌市","pid":410000},{"id":411100,"name":"漯河市","pid":410000},{"id":411200,"name":"三门峡市","pid":410000},{"id":411300,"name":"南阳市","pid":410000},{"id":411400,"name":"商丘市","pid":410000},{"id":411500,"name":"信阳市","pid":410000},{"id":411600,"name":"周口市","pid":410000},{"id":411700,"name":"驻马店市","pid":410000}]},{"id":420000,"name":"湖北省","pid":0,"city":[{"id":420100,"name":"武汉市","pid":420000},{"id":420200,"name":"黄石市","pid":420000},{"id":420300,"name":"十堰市","pid":420000},{"id":420500,"name":"宜昌市","pid":420000},{"id":420600,"name":"襄阳市","pid":420000},{"id":420700,"name":"鄂州市","pid":420000},{"id":420800,"name":"荆门市","pid":420000},{"id":420900,"name":"孝感市","pid":420000},{"id":421000,"name":"荆州市","pid":420000},{"id":421100,"name":"黄冈市","pid":420000},{"id":421200,"name":"咸宁市","pid":420000},{"id":421300,"name":"随州市","pid":420000},{"id":422800,"name":"恩施土家族苗族自治州","pid":420000}]},{"id":430000,"name":"湖南省","pid":0,"city":[{"id":430100,"name":"长沙市","pid":430000},{"id":430200,"name":"株洲市","pid":430000},{"id":430300,"name":"湘潭市","pid":430000},{"id":430400,"name":"衡阳市","pid":430000},{"id":430500,"name":"邵阳市","pid":430000},{"id":430600,"name":"岳阳市","pid":430000},{"id":430700,"name":"常德市","pid":430000},{"id":430800,"name":"张家界市","pid":430000},{"id":430900,"name":"益阳市","pid":430000},{"id":431000,"name":"郴州市","pid":430000},{"id":431100,"name":"永州市","pid":430000},{"id":431200,"name":"怀化市","pid":430000},{"id":431300,"name":"娄底市","pid":430000},{"id":433100,"name":"湘西土家族苗族自治州","pid":430000}]},{"id":440000,"name":"广东省","pid":0,"city":[{"id":440100,"name":"广州市","pid":440000},{"id":440200,"name":"韶关市","pid":440000},{"id":440300,"name":"深圳市","pid":440000},{"id":440400,"name":"珠海市","pid":440000},{"id":440500,"name":"汕头市","pid":440000},{"id":440600,"name":"佛山市","pid":440000},{"id":440700,"name":"江门市","pid":440000},{"id":440800,"name":"湛江市","pid":440000},{"id":440900,"name":"茂名市","pid":440000},{"id":441200,"name":"肇庆市","pid":440000},{"id":441300,"name":"惠州市","pid":440000},{"id":441400,"name":"梅州市","pid":440000},{"id":441500,"name":"汕尾市","pid":440000},{"id":441600,"name":"河源市","pid":440000},{"id":441700,"name":"阳江市","pid":440000},{"id":441800,"name":"清远市","pid":440000},{"id":441900,"name":"东莞市","pid":440000},{"id":442000,"name":"中山市","pid":440000},{"id":445100,"name":"潮州市","pid":440000},{"id":445200,"name":"揭阳市","pid":440000},{"id":445300,"name":"云浮市","pid":440000}]},{"id":450000,"name":"广西壮族自治区","pid":0,"city":[{"id":450100,"name":"南宁市","pid":450000},{"id":450200,"name":"柳州市","pid":450000},{"id":450300,"name":"桂林市","pid":450000},{"id":450400,"name":"梧州市","pid":450000},{"id":450500,"name":"北海市","pid":450000},{"id":450600,"name":"防城港市","pid":450000},{"id":450700,"name":"钦州市","pid":450000},{"id":450800,"name":"贵港市","pid":450000},{"id":450900,"name":"玉林市","pid":450000},{"id":451000,"name":"百色市","pid":450000},{"id":451100,"name":"贺州市","pid":450000},{"id":451200,"name":"河池市","pid":450000},{"id":451300,"name":"来宾市","pid":450000},{"id":451400,"name":"崇左市","pid":450000}]},{"id":460000,"name":"海南省","pid":0,"city":[{"id":460100,"name":"海口市","pid":460000},{"id":460200,"name":"三亚市","pid":460000},{"id":460300,"name":"三沙市","pid":460000},{"id":460400,"name":"儋州市","pid":460000}]},{"id":500000,"name":"重庆市","pid":0,"city":[{"id":500101,"name":"万州区","pid":500000},{"id":500102,"name":"涪陵区","pid":500000},{"id":500103,"name":"渝中区","pid":500000},{"id":500104,"name":"大渡口区","pid":500000},{"id":500105,"name":"江北区","pid":500000},{"id":500106,"name":"沙坪坝区","pid":500000},{"id":500107,"name":"九龙坡区","pid":500000},{"id":500108,"name":"南岸区","pid":500000},{"id":500109,"name":"北碚区","pid":500000},{"id":500110,"name":"綦江区","pid":500000},{"id":500111,"name":"大足区","pid":500000},{"id":500112,"name":"渝北区","pid":500000},{"id":500113,"name":"巴南区","pid":500000},{"id":500114,"name":"黔江区","pid":500000},{"id":500115,"name":"长寿区","pid":500000},{"id":500116,"name":"江津区","pid":500000},{"id":500117,"name":"合川区","pid":500000},{"id":500118,"name":"永川区","pid":500000},{"id":500119,"name":"南川区","pid":500000},{"id":500120,"name":"璧山区","pid":500000},{"id":500151,"name":"铜梁区","pid":500000},{"id":500152,"name":"潼南区","pid":500000},{"id":500153,"name":"荣昌区","pid":500000},{"id":500154,"name":"开州区","pid":500000},{"id":500155,"name":"梁平区","pid":500000},{"id":500156,"name":"武隆区","pid":500000},{"id":500229,"name":"城口县","pid":500000},{"id":500230,"name":"丰都县","pid":500000},{"id":500231,"name":"垫江县","pid":500000},{"id":500233,"name":"忠县","pid":500000},{"id":500235,"name":"云阳县","pid":500000},{"id":500236,"name":"奉节县","pid":500000},{"id":500237,"name":"巫山县","pid":500000},{"id":500238,"name":"巫溪县","pid":500000},{"id":500240,"name":"石柱土家族自治县","pid":500000},{"id":500241,"name":"秀山土家族苗族自治县","pid":500000},{"id":500242,"name":"酉阳土家族苗族自治县","pid":500000},{"id":500243,"name":"彭水苗族土家族自治县","pid":500000}]},{"id":510000,"name":"四川省","pid":0,"city":[{"id":510100,"name":"成都市","pid":510000},{"id":510300,"name":"自贡市","pid":510000},{"id":510400,"name":"攀枝花市","pid":510000},{"id":510500,"name":"泸州市","pid":510000},{"id":510600,"name":"德阳市","pid":510000},{"id":510700,"name":"绵阳市","pid":510000},{"id":510800,"name":"广元市","pid":510000},{"id":510900,"name":"遂宁市","pid":510000},{"id":511000,"name":"内江市","pid":510000},{"id":511100,"name":"乐山市","pid":510000},{"id":511300,"name":"南充市","pid":510000},{"id":511400,"name":"眉山市","pid":510000},{"id":511500,"name":"宜宾市","pid":510000},{"id":511600,"name":"广安市","pid":510000},{"id":511700,"name":"达州市","pid":510000},{"id":511800,"name":"雅安市","pid":510000},{"id":511900,"name":"巴中市","pid":510000},{"id":512000,"name":"资阳市","pid":510000},{"id":513200,"name":"阿坝藏族羌族自治州","pid":510000},{"id":513300,"name":"甘孜藏族自治州","pid":510000},{"id":513400,"name":"凉山彝族自治州","pid":510000}]},{"id":520000,"name":"贵州省","pid":0,"city":[{"id":520100,"name":"贵阳市","pid":520000},{"id":520200,"name":"六盘水市","pid":520000},{"id":520300,"name":"遵义市","pid":520000},{"id":520400,"name":"安顺市","pid":520000},{"id":520500,"name":"毕节市","pid":520000},{"id":520600,"name":"铜仁市","pid":520000},{"id":522300,"name":"黔西南布依族苗族自治州","pid":520000},{"id":522600,"name":"黔东南苗族侗族自治州","pid":520000},{"id":522700,"name":"黔南布依族苗族自治州","pid":520000}]},{"id":530000,"name":"云南省","pid":0,"city":[{"id":530100,"name":"昆明市","pid":530000},{"id":530300,"name":"曲靖市","pid":530000},{"id":530400,"name":"玉溪市","pid":530000},{"id":530500,"name":"保山市","pid":530000},{"id":530600,"name":"昭通市","pid":530000},{"id":530700,"name":"丽江市","pid":530000},{"id":530800,"name":"普洱市","pid":530000},{"id":530900,"name":"临沧市","pid":530000},{"id":532300,"name":"楚雄彝族自治州","pid":530000},{"id":532500,"name":"红河哈尼族彝族自治州","pid":530000},{"id":532600,"name":"文山壮族苗族自治州","pid":530000},{"id":532800,"name":"西双版纳傣族自治州","pid":530000},{"id":532900,"name":"大理白族自治州","pid":530000},{"id":533100,"name":"德宏傣族景颇族自治州","pid":530000},{"id":533300,"name":"怒江傈僳族自治州","pid":530000},{"id":533400,"name":"迪庆藏族自治州","pid":530000}]},{"id":540000,"name":"西藏自治区","pid":0,"city":[{"id":540100,"name":"拉萨市","pid":540000},{"id":540200,"name":"日喀则市","pid":540000},{"id":540300,"name":"昌都市","pid":540000},{"id":540400,"name":"林芝市","pid":540000},{"id":540500,"name":"山南市","pid":540000},{"id":540600,"name":"那曲市","pid":540000},{"id":542500,"name":"阿里地区","pid":540000}]},{"id":610000,"name":"陕西省","pid":0,"city":[{"id":610100,"name":"西安市","pid":610000},{"id":610200,"name":"铜川市","pid":610000},{"id":610300,"name":"宝鸡市","pid":610000},{"id":610400,"name":"咸阳市","pid":610000},{"id":610500,"name":"渭南市","pid":610000},{"id":610600,"name":"延安市","pid":610000},{"id":610700,"name":"汉中市","pid":610000},{"id":610800,"name":"榆林市","pid":610000},{"id":610900,"name":"安康市","pid":610000},{"id":611000,"name":"商洛市","pid":610000}]},{"id":620000,"name":"甘肃省","pid":0,"city":[{"id":620100,"name":"兰州市","pid":620000},{"id":620200,"name":"嘉峪关市","pid":620000},{"id":620300,"name":"金昌市","pid":620000},{"id":620400,"name":"白银市","pid":620000},{"id":620500,"name":"天水市","pid":620000},{"id":620600,"name":"武威市","pid":620000},{"id":620700,"name":"张掖市","pid":620000},{"id":620800,"name":"平凉市","pid":620000},{"id":620900,"name":"酒泉市","pid":620000},{"id":621000,"name":"庆阳市","pid":620000},{"id":621100,"name":"定西市","pid":620000},{"id":621200,"name":"陇南市","pid":620000},{"id":622900,"name":"临夏回族自治州","pid":620000},{"id":623000,"name":"甘南藏族自治州","pid":620000}]},{"id":630000,"name":"青海省","pid":0,"city":[{"id":630100,"name":"西宁市","pid":630000},{"id":630200,"name":"海东市","pid":630000},{"id":632200,"name":"海北藏族自治州","pid":630000},{"id":632300,"name":"黄南藏族自治州","pid":630000},{"id":632500,"name":"海南藏族自治州","pid":630000},{"id":632600,"name":"果洛藏族自治州","pid":630000},{"id":632700,"name":"玉树藏族自治州","pid":630000},{"id":632800,"name":"海西蒙古族藏族自治州","pid":630000}]},{"id":640000,"name":"宁夏回族自治区","pid":0,"city":[{"id":640100,"name":"银川市","pid":640000},{"id":640200,"name":"石嘴山市","pid":640000},{"id":640300,"name":"吴忠市","pid":640000},{"id":640400,"name":"固原市","pid":640000},{"id":640500,"name":"中卫市","pid":640000}]},{"id":650000,"name":"新疆维吾尔自治区","pid":0,"city":[{"id":650100,"name":"乌鲁木齐市","pid":650000},{"id":650200,"name":"克拉玛依市","pid":650000},{"id":650400,"name":"吐鲁番市","pid":650000},{"id":650500,"name":"哈密市","pid":650000},{"id":652300,"name":"昌吉回族自治州","pid":650000},{"id":652700,"name":"博尔塔拉蒙古自治州","pid":650000},{"id":652800,"name":"巴音郭楞蒙古自治州","pid":650000},{"id":652900,"name":"阿克苏地区","pid":650000},{"id":653000,"name":"克孜勒苏柯尔克孜自治州","pid":650000},{"id":653100,"name":"喀什地区","pid":650000},{"id":653200,"name":"和田地区","pid":650000},{"id":654000,"name":"伊犁哈萨克自治州","pid":650000},{"id":654200,"name":"塔城地区","pid":650000},{"id":654300,"name":"阿勒泰地区","pid":650000}]},{"id":810000,"name":"香港特别行政区","pid":0,"city":[]},{"id":820000,"name":"澳门特别行政区","pid":0,"city":[]},{"id":830000,"name":"台湾省","pid":0,"city":[{"id":830100,"name":"台北市","pid":830000},{"id":830200,"name":"新北市","pid":830000},{"id":830300,"name":"桃园市","pid":830000},{"id":830400,"name":"台中市","pid":830000},{"id":830500,"name":"台南市","pid":830000},{"id":830600,"name":"高雄市","pid":830000},{"id":830700,"name":"基隆市","pid":830000},{"id":830800,"name":"新竹市","pid":830000},{"id":830900,"name":"嘉义市","pid":830000}]}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TABS=[['all','全部'],['Publish','最新发布'],['weekly','本周热门'],['monthly','本月热门'],['lastMonth','上月热门']];
+const SORTS=[['Publish','最新发布'],['weekly','本周热门'],['monthly','本月热门'],['lastMonth','上月热门']];
+const state={province:0,city:0,sort:'all',shown:36,posts:[],detail:null,
+             touched:false,busy:false,detailBusy:false,detailId:0};
+const abs=p=>{try{return new URL(String(p).replace(/^\//,''),BASE+'/').href}catch(e){return ''}};
+
+async function api(path,payload){
+  const r=await fetch(BASE+'/'+path,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload||{}),credentials:'omit',cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  if(j.code!==200)throw new Error(j.msg||'接口异常');
+  return j.data;
+}
+async function pool(items,limit,fn){
+  const out=new Array(items.length);let i=0;
+  const worker=async()=>{while(i<items.length){const k=i++;out[k]=await fn(items[k]);}};
+  await Promise.all(Array.from({length:Math.min(limit,items.length)},worker));
+  return out;
+}
+function now(){const d=new Date();return d.toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-');}
+
+function normalize(row,detail){
+  const d=Object.assign({},row||{},detail||{});
+  const area=AREAS.find(a=>a.id===d.pid);
+  const city=area&&(area.city||[]).find(c=>c.id===d.cid);
+  const region=[area&&area.name,city&&city.name].filter(Boolean).join('-');
+  const pics=String(d.picture||'').split(',').map(s=>s.trim()).filter(Boolean).slice(0,12).map(abs);
+  let servers=String(d.servers||'').split(/[\s,，、]+/).map(s=>s.trim()).filter(Boolean);
+  servers=servers.map(s=>s.replace('服务内容：','').replace('服务项目：',''));
+  const sorts=(d.sorts||[]).slice();
+  if(d.pinned||d.top===1||d.provinceTop===1)SORTS.forEach(([,l])=>{if(!sorts.includes(l))sorts.push(l)});
+  return {id:+(d.id||0),title:String(d.title||''),date:String(d.createdAt||'').slice(0,10),
+    region,province:area?area.name:'',city:city?city.name:'',pid:d.pid,cid:d.cid,
+    address:String(d.address||''),age:String(d.age||''),beauty:String(d.beauty||''),
+    price:String(d.price||''),nightPrice:String(d.nightPrice||''),servers,
+    contact:{qq:String(d.qq||''),tg:String(d.tg||''),wx:String(d.wx||''),phone:String(d.phone||''),yn:String(d.yn||'')},
+    intro:String(d.intro||''),pictures:pics,cover:pics[0]||'',viewCount:d.viewCount||0,
+    top:+(d.top||0),provinceTop:+(d.provinceTop||0),pinned:!!d.pinned,sorts,
+    source:BASE+'/detail?id='+d.id};
+}
+
+async function loadList(){
+  if(state.busy)return;state.busy=true;
+  $('count').textContent='正在读取源站…';
+  try{
+    const rows={};
+    const listSorts=state.sort==='all'?SORTS:SORTS.filter(([n])=>n===state.sort);
+    for(const [name,label] of listSorts){
+      for(let page=1;page<=3;page++){
+        // 源站 title 参数会返回 500，关键词保留在前端过滤
+        const d=await api('api/post/feed',{pid:state.province||null,cid:state.city||null,
+          title:'',sort:name,pageNo:page,pageSize:30});
+        const items=(d&&d.list)||[];
+        for(const item of items){
+          const id=+item.id;const row=rows[id]||(rows[id]={id:id,sorts:[]});
+          Object.assign(row,item);
+          if(!row.sorts.includes(label))row.sorts.push(label);
+        }
+        if(!items.length||(d.page&&page>=d.page))break;
+      }
+    }
+    let pinned=[];
+    try{pinned=(await api('api/post/top'))||[]}catch(e){}
+    if(state.province){try{pinned=pinned.concat((await api('api/post/province/top?pid='+state.province))||[])}catch(e){}}
+    for(const item of pinned){
+      const id=+item.id;const row=rows[id]||(rows[id]={id:id,sorts:[]});
+      Object.assign(row,item);row.pinned=true;
+    }
+    const ids=Object.keys(rows).map(Number).sort((a,b)=>b-a);
+    const details=await pool(ids,10,id=>api('api/post/detail?postId='+id).catch(()=>({})));
+    let posts=ids.map((id,i)=>normalize(rows[id],details[i]));
+    posts.sort((a,b)=>{
+      const pa=(a.top||a.provinceTop||a.pinned)?0:1,pb=(b.top||b.provinceTop||b.pinned)?0:1;
+      if(pa!==pb)return pa-pb;
+      if(a.date!==b.date)return a.date<b.date?1:-1;
+      return (b.viewCount||0)-(a.viewCount||0);
+    });
+    // 选定省份/城市后只保留本地区帖子，全国推荐也必须在本地才显示
+    if(state.city){
+      posts=posts.filter(p=>p.cid===state.city&&(!state.province||p.pid===state.province));
+    }else if(state.province){
+      posts=posts.filter(p=>p.pid===state.province);
+    }
+    state.posts=posts;renderList();
+  }catch(e){$('count').textContent='读取失败：'+String(e.message||e).slice(0,40);}
+  finally{state.busy=false;}
+}
+
+async function loadDetail(id){
+  if(state.detailBusy)return;state.detailBusy=true;
+  $('detailBox').innerHTML='<div class="loading">正在读取最新详情…</div>';
+  try{
+    const raw=await api('api/post/detail?postId='+id);
+    const row=state.posts.find(p=>p.id===id)||{id:id};
+    state.detail=normalize(row,raw);renderDetail(state.detail);
+  }catch(e){$('detailBox').innerHTML='<div class="empty">详情读取失败：'+esc(String(e.message||e).slice(0,60))+'</div>';}
+  finally{state.detailBusy=false;}
+}
+
+function initFilters(){
+  $('province').innerHTML='<option value="0">全部省份</option>'+AREAS.map(a=>'<option value="'+a.id+'">'+esc(a.name)+'</option>').join('');
+  fillCity();
+  $('tabs').innerHTML=TABS.map(([v,l])=>'<button class="tab'+(v===state.sort?' on':'')+'" data-tab="'+v+'">'+l+'</button>').join('');
+  // 省份只切换城市列表；选择城市或排序后才读取源站
+  $('province').onchange=()=>{state.province=+$('province').value;state.city=0;fillCity();
+    state.touched=false;state.posts=[];renderList();};
+  $('city').onchange=()=>{state.city=+$('city').value;state.shown=36;state.touched=true;loadList();};
+  $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;
+    state.sort=b.dataset.tab;state.shown=36;state.touched=true;
+    [...$('tabs').children].forEach(x=>x.classList.toggle('on',x===b));loadList();};
+  $('reset').onclick=()=>{state.province=0;state.city=0;state.sort='all';state.shown=36;
+    state.touched=false;state.posts=[];$('province').value='0';fillCity();renderList();
+    [...$('tabs').children].forEach(x=>x.classList.toggle('on',x.dataset.tab==='all'));};
+}
+function fillCity(){
+  const a=AREAS.find(x=>x.id===state.province);
+  $('city').innerHTML='<option value="0">全部城市</option>'+((a&&a.city)||[]).map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('');
+}
+function renderList(){
+  if(!state.touched){
+    $('count').textContent='';$('list').innerHTML='';$('empty').hidden=true;$('more').hidden=true;return;
+  }
+  const list=state.posts,slice=list.slice(0,state.shown);
+  $('count').innerHTML='当前 <b>'+list.length+'</b> 条 · 源站实时数据';
+  $('list').innerHTML=slice.map(card).join('');
+  $('empty').hidden=list.length>0;
+  $('more').hidden=list.length<=state.shown;
+  if(!$('more').hidden)$('more').textContent='加载更多（剩余 '+(list.length-state.shown)+' 条）';
+}
+function card(p){
+  const badges=(p.top===1?'<span class="badge n">全国推荐</span>':'')+(p.provinceTop===1?'<span class="badge p">省份推荐</span>':'');
+  const chips=[p.region,p.age,p.beauty].filter(Boolean).map(x=>'<span class="chip">'+esc(x)+'</span>').join('');
+  const thumb=p.cover?'<img class="thumb" data-pic="'+p.id+'" loading="lazy" src="'+esc(p.cover)+'" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><div class="thumb-ph">◍</div>':'<div class="thumb-ph" style="display:grid">◍</div>';
+  return '<article class="card" data-id="'+p.id+'">'+thumb+'<div class="body">'+
+    '<div class="title-row"><h3 class="title">'+esc(p.title||'未命名')+'</h3>'+badges+'</div>'+
+    '<div class="meta"><span>◇ '+esc(p.date)+'</span><span>◉ '+esc(p.viewCount||0)+' 次浏览</span><span>📍 '+esc(p.region||'未知地区')+'</span></div>'+
+    '<p class="intro">'+esc(p.intro||'暂无详细介绍')+'</p>'+
+    '<div class="card-bottom">'+chips+'<span class="price">'+(p.price?'¥'+esc(p.price):'面议')+'<small> / '+(p.nightPrice?'包夜 ¥'+esc(p.nightPrice):'价格以原帖为准')+'</small></span></div>'+
+    '</div></article>';
+}
+$('list').onclick=e=>{
+  const img=e.target.closest('[data-pic]');
+  if(img){e.stopPropagation();const p=state.posts.find(x=>x.id===+img.dataset.pic);
+    if(p&&p.pictures.length)openLightbox(p.pictures,0);return;}
+  const c=e.target.closest('.card');if(c)location.hash='#/detail/'+c.dataset.id;
+};
+$('more').onclick=()=>{state.shown+=36;renderList();};
+
+function fact(k,v,hot){return '<div class="fact'+(hot?' hot':'')+'"><span>'+k+'</span><b>'+esc(v||'—')+'</b></div>';}
+function renderDetail(p){
+  document.title=(p.title||'详情')+' · 绿茶楼凤';
+  const gallery=p.pictures.map((u,i)=>'<img data-gal="'+i+'" loading="lazy" src="'+esc(u)+'" alt="" onerror="this.style.display=\'none\'">').join('');
+  const contacts=[['QQ',p.contact.qq],['电报',p.contact.tg],['微信',p.contact.wx],['手机',p.contact.phone],['其他',p.contact.yn]]
+    .filter(x=>x[1]).map(x=>'<div class="crow"><span class="k">'+x[0]+'</span><span class="v">'+esc(x[1])+'</span>'+
+      (x[0]==='手机'?'<a class="copy" href="tel:'+esc(String(x[1]).replace(/[^\d+]/g,''))+'">拨打</a>':'')+
+      '<button class="copy" data-copy="'+esc(x[1])+'">复制</button></div>').join('');
+  $('detailBox').innerHTML=
+    '<div class="detail-head"><h2>'+esc(p.title||'详情')+'</h2><div class="meta">'+
+      '<span>◇ '+esc(p.date)+'</span><span>◉ '+esc(p.viewCount||0)+' 次浏览</span><span>📍 '+esc(p.region||'未知地区')+'</span>'+
+      (p.top===1?'<span class="badge n">全国推荐</span>':'')+(p.provinceTop===1?'<span class="badge p">省份推荐</span>':'')+
+    '</div><div class="bigprice">'+(p.price?'¥'+esc(p.price):'面议')+'<small> / '+(p.nightPrice?'包夜 ¥'+esc(p.nightPrice):'价格以原帖为准')+'</small></div></div>'+
+    (gallery?'<div class="dcard"><div class="gal">'+gallery+'</div></div>':'')+
+    '<div class="dcard"><div class="facts">'+
+      fact('年龄',p.age)+fact('颜值',p.beauty)+
+      fact('价格',p.price?'¥'+p.price:'',true)+fact('包夜价',p.nightPrice?'¥'+p.nightPrice:'')+
+      fact('浏览量',p.viewCount)+
+    '</div>'+
+    '<div class="sec"><h3>地址</h3><div class="txt">'+esc(p.address||'未填写')+'</div></div>'+
+    '<div class="sec"><h3>服务内容</h3><div class="tags">'+(p.servers||[]).map(s=>'<span class="tag">'+esc(s)+'</span>').join('')+'</div></div>'+
+    '<div class="sec"><h3>联系方式</h3><div class="contact">'+(contacts||'<div class="crow"><span class="v">原帖未公开联系方式</span></div>')+'</div></div>'+
+    '<div class="sec"><h3>详细介绍</h3><div class="txt">'+esc(p.intro||'暂无详细介绍')+'</div></div></div>';
+}
+$('detailBox').onclick=e=>{
+  const g=e.target.closest('[data-gal]');
+  if(g){e.stopPropagation();const p=state.detail;if(p&&p.pictures.length)openLightbox(p.pictures,+g.dataset.gal);return;}
+  const b=e.target.closest('[data-copy]');if(!b)return;
+  const t=b.dataset.copy;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(showToast).catch(()=>{
+    const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();showToast();});
+};
+function showToast(){const t=$('toast');t.textContent='已复制';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400);}
+
+function route(){
+  const m=location.hash.match(/^#\/detail\/(\d+)/);
+  if(m){
+    // 子页面只在进入时读取一次
+    $('listView').hidden=true;$('detailView').hidden=false;
+    state.detailId=+m[1];loadDetail(state.detailId);
+  }else{
+    $('detailView').hidden=true;$('listView').hidden=false;
+    document.title='来个榔子压压惊！！！';renderList();
+  }
+}
+window.addEventListener('hashchange',route);
+
+const lb={urls:[],idx:0,scale:1,tx:0,ty:0,pointers:new Map(),dist:0,baseScale:1,panX:0,panY:0,moved:false};
+function applyLB(){const el=$('lbImg');el.style.transform='translate('+lb.tx+'px,'+lb.ty+'px) scale('+lb.scale+')';
+  el.classList.toggle('zoomed',lb.scale>1.01);}
+function openLightbox(urls,idx){lb.urls=urls;lb.idx=idx;lb.scale=1;lb.tx=0;lb.ty=0;
+  $('lightbox').hidden=false;document.body.style.overflow='hidden';showLB();}
+function showLB(){const el=$('lbImg');el.src=lb.urls[lb.idx];lb.scale=1;lb.tx=0;lb.ty=0;
+  $('lbCount').textContent=(lb.idx+1)+' / '+lb.urls.length;applyLB();}
+function closeLB(){$('lightbox').hidden=true;document.body.style.overflow='';$('lbImg').removeAttribute('src');}
+function zoom(f,cx,cy){
+  const old=lb.scale;lb.scale=Math.max(0.5,Math.min(6,lb.scale*f));
+  const k=lb.scale/old;
+  if(cx!=null){lb.tx=cx-(cx-lb.tx)*k;lb.ty=cy-(cy-lb.ty)*k;}
+  applyLB();
+}
+function clampPan(){const el=$('lbImg');if(lb.scale<=1.01){lb.tx=0;lb.ty=0;return;}
+  const w=el.clientWidth*lb.scale,h=el.clientHeight*lb.scale;
+  const mx=Math.max(0,(w-innerWidth)/2),my=Math.max(0,(h-innerHeight)/2);
+  lb.tx=Math.max(-mx,Math.min(mx,lb.tx));lb.ty=Math.max(-my,Math.min(my,lb.ty));}
+$('lbZoomIn').onclick=()=>zoom(1.35,innerWidth/2,innerHeight/2);
+$('lbZoomOut').onclick=()=>zoom(1/1.35,innerWidth/2,innerHeight/2);
+$('lbReset').onclick=()=>{lb.scale=1;lb.tx=0;lb.ty=0;applyLB();};
+$('lbClose').onclick=closeLB;
+$('lbPrev').onclick=()=>{lb.idx=(lb.idx-1+lb.urls.length)%lb.urls.length;showLB();};
+$('lbNext').onclick=()=>{lb.idx=(lb.idx+1)%lb.urls.length;showLB();};
+$('lightbox').onclick=e=>{
+  if(lb.moved){lb.moved=false;return;}  // 拖动/缩放结束会产生 click，不能误关
+  if(e.target===$('lightbox')||e.target===$('lbStage'))closeLB();
+};
+$('lbStage').addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY);clampPan();},{passive:false});
+$('lbImg').addEventListener('dblclick',e=>{e.preventDefault();
+  if(lb.scale>1.01){lb.scale=1;lb.tx=0;lb.ty=0;}else{lb.scale=2;lb.tx=(innerWidth/2-e.clientX);lb.ty=(innerHeight/2-e.clientY);}
+  applyLB();});
+$('lbStage').addEventListener('pointerdown',e=>{
+  e.preventDefault();$('lbStage').setPointerCapture(e.pointerId);
+  lb.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});lb.moved=false;
+  if(lb.pointers.size===2){const p=[...lb.pointers.values()];
+    lb.dist=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);lb.baseScale=lb.scale;}
+  else{lb.panX=e.clientX;lb.panY=e.clientY;}
+});
+$('lbStage').addEventListener('pointermove',e=>{
+  if(!lb.pointers.has(e.pointerId))return;
+  const prev=lb.pointers.get(e.pointerId);
+  lb.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(lb.pointers.size===2){
+    const p=[...lb.pointers.values()];const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+    const mx=(p[0].x+p[1].x)/2,my=(p[0].y+p[1].y)/2;
+    if(lb.dist>0){const target=Math.max(0.5,Math.min(6,lb.baseScale*d/lb.dist));zoom(target/lb.scale,mx,my);clampPan();}
+    lb.moved=true;
+  }else if(lb.scale>1.01){
+    lb.tx+=e.clientX-prev.x;lb.ty+=e.clientY-prev.y;clampPan();applyLB();lb.moved=true;
+  }
+});
+['pointerup','pointercancel','pointerleave'].forEach(t=>$('lbStage').addEventListener(t,e=>{
+  lb.pointers.delete(e.pointerId);if(lb.pointers.size<2)lb.dist=0;
+}));
+document.addEventListener('keydown',e=>{
+  if($('lightbox').hidden)return;
+  if(e.key==='Escape')closeLB();
+  else if(e.key==='ArrowLeft')$('lbPrev').click();
+  else if(e.key==='ArrowRight')$('lbNext').click();
+  else if(e.key==='+'||e.key==='=')$('lbZoomIn').click();
+  else if(e.key==='-')$('lbZoomOut').click();
+  else if(e.key==='0')$('lbReset').click();
+});
+
+initFilters();route();
+})();
+</script>
+</body>
+</html>
