@@ -179,8 +179,6 @@
                             <optgroup label="GPT Image">
                                 <option value="gpt-image-2.6">gpt-image-2.6 - 600积分/次</option>
                                 <option value="gpt-image-2-vip">gpt-image-2-vip - 2000积分/次</option>
-                                <option value="gpt-image-2.6-sunburst">gpt-image-2.6-sunburst - 2400积分/次</option>
-                                <option value="gpt-image-2.6-flare">gpt-image-2.6-flare - 2000积分/次</option>
                             </optgroup>
                             <!-- Banana 系列 -->
                             <optgroup label="Nano Banana">
@@ -195,8 +193,6 @@
                         <select id="gptVariants">
                             <option value="gpt-image-2.6">gpt-image-2.6</option>
                             <option value="gpt-image-2-vip">gpt-image-2-vip</option>
-                            <option value="gpt-image-2.6-sunburst">gpt-image-2.6-sunburst</option>
-                            <option value="gpt-image-2.6-flare">gpt-image-2.6-flare</option>
                         </select>
                         <select id="bananaSubModel">
                             <option value="nano-banana-2.1">nano-banana-2.1</option>
@@ -204,13 +200,20 @@
                         </select>
                     </div>
 
-                    <!-- GPT 分辨率选择（JS 控制显示） -->
+                    <!-- GPT 配置（JS 控制显示） -->
                     <div id="gptConfig">
                         <div id="gptImageSizeContainer" class="hidden">
                             <label for="gptImageSize" class="block text-xs text-gray-500 mb-1">分辨率：</label>
                             <select id="gptImageSize" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
                                 <option value="2K">2K</option>
                                 <option value="4K" selected>4K</option>
+                            </select>
+                        </div>
+                        <div id="gptOutputFormatContainer" class="hidden mb-3">
+                            <label for="gptOutputFormat" class="block text-xs text-gray-500 mb-1">生成文件类型：</label>
+                            <select id="gptOutputFormat" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+                                <option value="png" selected>png</option>
+                                <option value="svg">svg</option>
                             </select>
                         </div>
                     </div>
@@ -733,14 +736,6 @@
                         <input type="radio" name="model" value="gpt-image-2-vip" class="text-primary">
                         <span class="text-sm">gpt-image-2-vip—4K</span>
                     </label>
-                    <label class="flex items-center gap-1">
-                        <input type="radio" name="model" value="gpt-image-2.6-sunburst" class="text-primary">
-                        <span class="text-sm">gpt-image-2.6-sunburst—4K</span>
-                    </label>
-                    <label class="flex items-center gap-1">
-                        <input type="radio" name="model" value="gpt-image-2.6-flare" class="text-primary">
-                        <span class="text-sm">gpt-image-2.6-flare—4K</span>
-                    </label>
                 </div>
             </div>
             
@@ -874,14 +869,6 @@
                     <label class="flex items-center gap-1">
                         <input type="radio" name="copyModel" value="gpt-image-2-vip" class="text-primary">
                         <span class="text-sm">gpt-image-2-vip—4K</span>
-                    </label>
-                    <label class="flex items-center gap-1">
-                        <input type="radio" name="copyModel" value="gpt-image-2.6-sunburst" class="text-primary">
-                        <span class="text-sm">gpt-image-2.6-sunburst—4K</span>
-                    </label>
-                    <label class="flex items-center gap-1">
-                        <input type="radio" name="copyModel" value="gpt-image-2.6-flare" class="text-primary">
-                        <span class="text-sm">gpt-image-2.6-flare—4K</span>
                     </label>
                 </div>
             </div>
@@ -1017,14 +1004,6 @@
                         <input type="radio" name="designModel" value="gpt-image-2-vip" class="text-primary">
                         <span class="text-sm">gpt-image-2-vip—4K</span>
                     </label>
-                    <label class="flex items-center gap-1">
-                        <input type="radio" name="designModel" value="gpt-image-2.6-sunburst" class="text-primary">
-                        <span class="text-sm">gpt-image-2.6-sunburst—4K</span>
-                    </label>
-                    <label class="flex items-center gap-1">
-                        <input type="radio" name="designModel" value="gpt-image-2.6-flare" class="text-primary">
-                        <span class="text-sm">gpt-image-2.6-flare—4K</span>
-                    </label>
                 </div>
             </div>
             
@@ -1119,7 +1098,7 @@
     // API服务器配置
     const apiServers = {
         china: 'https://grsai.dakka.com.cn',
-        oversea: 'https://api.grsai.com'
+        oversea: 'https://grsaiapi.com'
     };
 
     // DOM 元素
@@ -1495,29 +1474,37 @@
             const bananaSubModel = document.getElementById('bananaSubModel');
             const gptSize = document.getElementById('gptImageSizeContainer');
             const bananaSize = document.getElementById('bananaImageSizeContainer');
+            const gptOutputFormat = document.getElementById('gptOutputFormatContainer');
 
             if (value.startsWith('gpt-image')) {
                 // GPT 系列：隐藏 banana 分辨率
                 if (bananaSize) bananaSize.classList.add('hidden');
-                // 是否需要显示分辨率选择（vip/sunburst/flare 需要，基础 2.5 不需要）
-                const needSize = ['gpt-image-2-vip', 'gpt-image-2.6-sunburst', 'gpt-image-2.6-flare'].includes(value);
+                // 是否需要显示分辨率选择（仅 vip 4K 需要，基础 2.6 不需要）
+                const needSize = (value === 'gpt-image-2-vip');
                 if (gptSize) {
                     if (needSize) gptSize.classList.remove('hidden');
                     else gptSize.classList.add('hidden');
+                }
+                // 生成文件类型选择仅 gpt-image-2.6 支持
+                if (gptOutputFormat) {
+                    if (value === 'gpt-image-2.6') gptOutputFormat.classList.remove('hidden');
+                    else gptOutputFormat.classList.add('hidden');
                 }
                 // 同步内部值
                 if (gptVariants) gptVariants.value = value;
                 updateImageSizeOptionsForGPT(value);
                 document.getElementById('aspectRatioContainer').classList.remove('hidden');
             } else if (value.startsWith('nano-banana')) {
-                // Banana 系列（-2 / -pro 统一配置）：隐藏 GPT 分辨率、显示 Banana 分辨率
+                // Banana 系列（-2 / -pro 统一配置）：隐藏 GPT 配置、显示 Banana 分辨率
                 if (gptSize) gptSize.classList.add('hidden');
+                if (gptOutputFormat) gptOutputFormat.classList.add('hidden');
                 if (bananaSize) bananaSize.classList.remove('hidden');
                 if (bananaSubModel) bananaSubModel.value = value;
                 updateImageSizeOptionsForBanana();
             } else {
                 // 其他模型：全部隐藏
                 if (gptSize) gptSize.classList.add('hidden');
+                if (gptOutputFormat) gptOutputFormat.classList.add('hidden');
                 if (bananaSize) bananaSize.classList.add('hidden');
             }
         }
@@ -1912,8 +1899,8 @@
             const effectUnified = document.getElementById('modelVariantUnified');
             effectUnified.value = selectedModel;
             effectUnified.dispatchEvent(new Event('change'));
-            // 如果是VIP/Sunburst/Flare模型（4K版本），设置分辨率为4K
-            if (selectedModel === 'gpt-image-2-vip' || selectedModel === 'gpt-image-2.6-sunburst' || selectedModel === 'gpt-image-2.6-flare') {
+            // 如果是VIP模型（4K版本），设置分辨率为4K
+            if (selectedModel === 'gpt-image-2-vip') {
                 document.getElementById('gptImageSize').value = '4K';
             } else if (selectedModel.startsWith('nano-banana')) {
                 document.getElementById('bananaImageSize').value = '4K';
@@ -1972,8 +1959,8 @@
             const copyUnified = document.getElementById('modelVariantUnified');
             copyUnified.value = selectedModel;
             copyUnified.dispatchEvent(new Event('change'));
-            // 如果是VIP/Sunburst/Flare模型（4K版本），设置分辨率为4K
-            if (selectedModel === 'gpt-image-2-vip' || selectedModel === 'gpt-image-2.6-sunburst' || selectedModel === 'gpt-image-2.6-flare') {
+            // 如果是VIP模型（4K版本），设置分辨率为4K
+            if (selectedModel === 'gpt-image-2-vip') {
                 document.getElementById('gptImageSize').value = '4K';
             } else if (selectedModel.startsWith('nano-banana')) {
                 document.getElementById('bananaImageSize').value = '4K';
@@ -2014,8 +2001,8 @@
             const designUnified = document.getElementById('modelVariantUnified');
             designUnified.value = selectedModel;
             designUnified.dispatchEvent(new Event('change'));
-            // 如果是VIP/Sunburst/Flare模型（4K版本），设置分辨率为4K
-            if (selectedModel === 'gpt-image-2-vip' || selectedModel === 'gpt-image-2.6-sunburst' || selectedModel === 'gpt-image-2.6-flare') {
+            // 如果是VIP模型（4K版本），设置分辨率为4K
+            if (selectedModel === 'gpt-image-2-vip') {
                 document.getElementById('gptImageSize').value = '4K';
             } else if (selectedModel.startsWith('nano-banana')) {
                 document.getElementById('bananaImageSize').value = '4K';
@@ -3023,8 +3010,8 @@
 
     function updateGptImageSizeVisibility(subModel) {
         const imageSizeContainer = document.getElementById('gptImageSizeContainer');
-        // 只有 vip/sunburst/flare 才需要显示分辨率选择
-        const needSize = ['gpt-image-2-vip', 'gpt-image-2.6-sunburst', 'gpt-image-2.6-flare'].includes(subModel);
+        // 只有 vip 4K 才需要显示分辨率选择
+        const needSize = (subModel === 'gpt-image-2-vip');
         if (imageSizeContainer) {
             if (needSize) imageSizeContainer.classList.remove('hidden');
             else imageSizeContainer.classList.add('hidden');
@@ -3102,7 +3089,7 @@
         
         let gptOptions;
         
-        if (subModel === 'gpt-image-2-vip' || subModel === 'gpt-image-2.6-sunburst' || subModel === 'gpt-image-2.6-flare') {
+        if (subModel === 'gpt-image-2-vip') {
             gptOptions = [
                 { value: 'auto', text: '自动' },
                 // 1:1 正方形
@@ -3743,8 +3730,8 @@
             subModel = document.getElementById('gptVariants').value; // GPT模型使用用户选择的子模型
             variants = 1; // GPT模型固定生成1张
             aspectRatio = document.getElementById('imageSize').value;
-            // GPT模型只有vip/sunburst/flare-4K版本支持分辨率选择
-            if (subModel === 'gpt-image-2-vip' || subModel === 'gpt-image-2.6-sunburst' || subModel === 'gpt-image-2.6-flare') {
+            // GPT模型只有vip-4K版本支持分辨率选择
+            if (subModel === 'gpt-image-2-vip') {
                 imageSize = document.getElementById('gptImageSize').value;
             } else {
                 imageSize = null;
@@ -3782,10 +3769,6 @@
         } else {
             // GPT模型
             if (subModel === 'gpt-image-2-vip') {
-                requiredCredit = 2000;
-            } else if (subModel === 'gpt-image-2.6-sunburst') {
-                requiredCredit = 2400;
-            } else if (subModel === 'gpt-image-2.6-flare') {
                 requiredCredit = 2000;
             } else {
                 requiredCredit = 600;
@@ -3845,27 +3828,32 @@
             url = `${apiServers[appState.currentServer]}/v1/draw/nano-banana`;
             
         } else {
-            // GPT模型请求（根据API文档）
+            // GPT模型请求（新版 /v1/api/generate 接口，outputFormat 仅在该接口生效）
+            // 旧接口 /v1/draw/completions 不识别 outputFormat，会按默认 webp 返回
             requestData = {
                 model: subModel,
                 prompt: prompt,
-                size: aspectRatio,
-                webHook: "-1",
-                shutProgress: false
+                images: referenceUrls,
+                aspectRatio: aspectRatio,
+                replyType: "async"
             };
-            
-            // 当使用支持imageSize的模型时添加参数
-            if ((subModel === 'gpt-image-2-vip' || subModel === 'gpt-image-2.6-sunburst' || subModel === 'gpt-image-2.6-flare') && imageSize) {
+
+            // gpt-image-2.6 支持 outputFormat（png/svg，默认 png）
+            if (subModel === 'gpt-image-2.6') {
+                const outputFormatEl = document.getElementById('gptOutputFormat');
+                requestData.outputFormat = outputFormatEl ? outputFormatEl.value : 'png';
+            }
+
+            // gpt-image-2-vip 4K 尺寸
+            if (subModel === 'gpt-image-2-vip' && imageSize) {
                 requestData.imageSize = imageSize;
             }
-            
-            // 如果有参考图片URL，添加urls参数（根据API文档）
+
             if (referenceUrls.length > 0) {
-                requestData.urls = referenceUrls;
                 showToast(`已使用 ${referenceUrls.length} 张参考图片`, 'success');
             }
-            
-            url = `${apiServers[appState.currentServer]}/v1/draw/completions`;
+
+            url = `${apiServers[appState.currentServer]}/v1/api/generate`;
         }
         
         // 创建新任务
@@ -3907,8 +3895,20 @@
             }
             
             const result = await response.json();
-            
-            if (result.code === 0) {
+
+            // GPT 新版接口：顶层返回 {id, status, ...}；banana 旧接口：{code:0, data:{id}}
+            if (mainModel === 'gpt') {
+                if (result.status === 'failed' || result.status === 'violation' || !result.id) {
+                    throw new Error(result.error || result.msg || '生成失败');
+                }
+                task.taskId = result.id;
+                // 同步返回（replyType=json）时直接落结果，避免多一次轮询
+                if (result.status === 'succeeded' && result.results && result.results.length > 0) {
+                    result._inlineResults = result.results;
+                    task._inlineResults = result.results;
+                }
+                pollResult(task);
+            } else if (result.code === 0) {
                 // 更新任务ID
                 task.taskId = result.data.id;
                 
@@ -3952,30 +3952,54 @@
         
         try {
             const baseURL = apiServers[appState.currentServer];
-            const url = `${baseURL}/v1/draw/result`;
-            
-            const response = await fetch(url, {
+            const isGpt = task.mainModel === 'gpt';
+            // GPT 走新版 GET /v1/api/result?id=xxx；banana 仍走旧版 POST /v1/draw/result
+            const url = isGpt
+                ? `${baseURL}/v1/api/result?id=${encodeURIComponent(task.taskId)}`
+                : `${baseURL}/v1/draw/result`;
+
+            // 创建请求配置：GPT 为 GET，banana 为 POST
+            const fetchOptions = isGpt ? {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${task.apiKey}`
+                },
+                cache: 'no-store'
+            } : {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${task.apiKey}`
                 },
-                body: JSON.stringify({
-                    id: task.taskId
-                })
-            });
+                body: JSON.stringify({ id: task.taskId })
+            };
+
+            const response = await fetch(url, fetchOptions);
             
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
             
-            const result = await response.json();
-            
+            const rawResult = await response.json();
+            // 统一数据结构：新版顶层返回；旧版包在 data 里，并保留 code
+            const result = isGpt ? {
+                code: 0,
+                data: rawResult.status ? rawResult : (rawResult.data || rawResult),
+                msg: rawResult.error || rawResult.msg
+            } : rawResult;
+
             if (result.code === 0) {
                 const data = result.data;
-                
+
+                // 同步返回时已带结果，直接内联使用
+                if (task._inlineResults && data.status !== 'succeeded') {
+                    data.status = 'succeeded';
+                    data.results = task._inlineResults;
+                }
+
                 // 更新任务进度
-                task.progress = data.progress;
+                task.progress = data.progress ?? data.usage?.progress ?? task.progress;
                 task.status = data.status;
                 
                 // 更新卡片UI（动态渲染）
@@ -4064,13 +4088,13 @@
                             updateTaskManagerUI();
                         }
                     }, 2000); // 2秒后移除，让用户有时间看到成功状态
-                } else if (data.status === 'failed') {
+                } else if (data.status === 'failed' || data.status === 'violation') {
                     let errorMessage = '生成失败';
                     if (data.failure_reason) {
                         errorMessage += `: ${data.failure_reason}`;
                     }
-                    if (data.error) {
-                        errorMessage += ` (${data.error})`;
+                    if (data.error || result.msg) {
+                        errorMessage += ` (${data.error || result.msg})`;
                     }
                     task.status = 'failed';
                     task.error = errorMessage;
