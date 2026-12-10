@@ -183,6 +183,7 @@
                             <!-- Banana 系列 -->
                             <optgroup label="Nano Banana">
                                 <option value="nano-banana-2.1">nano-banana-2.1 - 1200积分/次</option>
+                                <option value="nano-banana-3">nano-banana-3 - 1400积分/次</option>
                                 <option value="nano-banana-pro">nano-banana-pro - 1800积分/次</option>
                             </optgroup>
                         </select>
@@ -196,6 +197,7 @@
                         </select>
                         <select id="bananaSubModel">
                             <option value="nano-banana-2.1">nano-banana-2.1</option>
+                            <option value="nano-banana-3">nano-banana-3</option>
                             <option value="nano-banana-pro">nano-banana-pro</option>
                         </select>
                     </div>
@@ -789,6 +791,10 @@
                         <span class="text-sm">nano-banana-2.1—4K</span>
                     </label>
                     <label class="flex items-center gap-1">
+                        <input type="radio" name="model" value="nano-banana-3" class="text-primary">
+                        <span class="text-sm">nano-banana-3—4K</span>
+                    </label>
+                    <label class="flex items-center gap-1">
                         <input type="radio" name="model" value="gpt-image-2.6" class="text-primary">
                         <span class="text-sm">gpt-image-2.6—1K</span>
                     </label>
@@ -923,6 +929,10 @@
                         <span class="text-sm">nano-banana-2.1—4K</span>
                     </label>
                     <label class="flex items-center gap-1">
+                        <input type="radio" name="copyModel" value="nano-banana-3" class="text-primary">
+                        <span class="text-sm">nano-banana-3—4K</span>
+                    </label>
+                    <label class="flex items-center gap-1">
                         <input type="radio" name="copyModel" value="gpt-image-2.6" class="text-primary">
                         <span class="text-sm">gpt-image-2.6—1K</span>
                     </label>
@@ -1055,6 +1065,10 @@
                     <label class="flex items-center gap-1">
                         <input type="radio" name="designModel" value="nano-banana-2.1" class="text-primary" checked>
                         <span class="text-sm">nano-banana-2.1—4K</span>
+                    </label>
+                    <label class="flex items-center gap-1">
+                        <input type="radio" name="designModel" value="nano-banana-3" class="text-primary">
+                        <span class="text-sm">nano-banana-3—4K</span>
                     </label>
                     <label class="flex items-center gap-1">
                         <input type="radio" name="designModel" value="gpt-image-2.6" class="text-primary">
@@ -3823,6 +3837,8 @@
         if (mainModel === 'banana') {
             if (subModel === 'nano-banana-2.1') {
                 requiredCredit = 1200;
+            } else if (subModel === 'nano-banana-3') {
+                requiredCredit = 1400;
             } else if (subModel === 'nano-banana-pro') {
                 requiredCredit = 1800;
             }
@@ -3875,7 +3891,7 @@
             };
             
             // 当使用支持imageSize的模型时添加参数
-            if (subModel === 'nano-banana-pro' || subModel === 'nano-banana-2.1') {
+            if (subModel === 'nano-banana-pro' || subModel === 'nano-banana-2.1' || subModel === 'nano-banana-3') {
                 requestData.imageSize = imageSize;
             }
             
